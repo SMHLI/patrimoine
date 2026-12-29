@@ -1,7 +1,7 @@
 // À changer à chaque nouvelle version : c'est ce qui prévient les applis déjà ouvertes.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'patrimoine-' + VERSION;
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'calc.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-180.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'calc.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('patrimoine-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
